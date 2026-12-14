@@ -17,6 +17,9 @@ cp index.html review.html compare.html \
   styles.css app.js favorites.js analytics.js ratings.js pwa.js data.js data-en.js i18n.js theme.js review.js \
   share.js compare.js compare-page.js country.js \
   favicon.svg favicon.ico sitemap.xml robots.txt manifest.webmanifest sw.js dist/site/
+# IndexNow key files (e.g. <key>.txt at the site root) plus robots.txt
+for f in *.txt; do cp "$f" dist/site/; done
+
 cp -r assets dist/site/assets
 
 echo "build ok: $(du -sh dist | cut -f1)"

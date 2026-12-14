@@ -43,6 +43,9 @@ jobs:
                       manifest.webmanifest sw.js; do
             fetch "/$file" "$file"
           done
+          # IndexNow key file: proves to Bing/Yandex that the site owns the key.
+          fetch "/c4c363e6ab330633ab9331bb81173828.txt" \
+                "c4c363e6ab330633ab9331bb81173828.txt"
 
       - name: Commit changes
         run: |
@@ -56,3 +59,7 @@ jobs:
           fi
           git commit -m "Sync site files from production"
           git push
+
+      # Ask Bing, Yandex and the other IndexNow engines to crawl every page.
+      - name: Ping IndexNow
+        run: python3 tools/indexnow.py
